@@ -1,0 +1,74 @@
+{
+  "name": "The cozy fun holiday visual spin-a-yarn game by Subin Khullar 🤔",
+  "short_name": "Cozy Spin-a-Yarn",
+  "description": "A cosy, family-friendly holiday storytelling playground with Story DNA, Magical Story Mixer, Plot Twist Wheel, Family Story Circle, and Family Storybooks. ©️ Copyright 2026 Subin Khullar. All rights reserved.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "theme_color": "#9E1B32",
+  "background_color": "#FDF8F0",
+  "categories": [
+    "entertainment",
+    "games",
+    "books",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Story Studio",
+      "short_name": "Studio",
+      "description": "Start a new story with prompts, sliders, and Story DNA",
+      "url": "./index.html#studio",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Family Story Circle",
+      "short_name": "Story Circle",
+      "description": "Play collaborative pass-and-play storytelling with family",
+      "url": "./index.html#circle",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "My Family Storybook",
+      "short_name": "Storybook",
+      "description": "Compile and export keepsake family storybooks",
+      "url": "./index.html#storybook",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
