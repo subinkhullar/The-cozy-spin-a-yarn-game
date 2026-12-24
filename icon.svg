@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="appIconTitle appIconDesc">
+  <title id="appIconTitle">Cozy Spin-a-Yarn App Icon</title>
+  <desc id="appIconDesc">A cosy open storybook with golden magical yarn swirls, winter stars, and evergreen holiday leaves on a cranberry and midnight navy background.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131B2E"/>
+      <stop offset="55%" stop-color="#1B4D3E"/>
+      <stop offset="100%" stop-color="#9E1B32"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#F7DC88" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#D4A843" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D4A843" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bookCoverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9E1B32"/>
+      <stop offset="100%" stop-color="#6F1022"/>
+    </linearGradient>
+    <linearGradient id="pageLeftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F6ECD9"/>
+      <stop offset="85%" stop-color="#FDF8F0"/>
+      <stop offset="100%" stop-color="#E6D6BA"/>
+    </linearGradient>
+    <linearGradient id="pageRightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E6D6BA"/>
+      <stop offset="15%" stop-color="#FDF8F0"/>
+      <stop offset="100%" stop-color="#F6ECD9"/>
+    </linearGradient>
+    <linearGradient id="goldThreadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE89E"/>
+      <stop offset="50%" stop-color="#D4A843"/>
+      <stop offset="100%" stop-color="#B8862D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed background for maskable icon safety -->
+  <rect x="0" y="0" width="512" height="512" rx="96" ry="96" fill="url(#bgGrad)"/>
+
+  <!-- Subtle winter stars & snowflakes in safe area -->
+  <g fill="#DCEAF5" opacity="0.85">
+    <circle cx="118" cy="122" r="4.5"/>
+    <circle cx="394" cy="118" r="5"/>
+    <circle cx="416" cy="212" r="3.5"/>
+    <circle cx="96" cy="230" r="3.5"/>
+    <circle cx="148" cy="396" r="4"/>
+    <circle cx="378" cy="390" r="4.5"/>
+  </g>
+
+  <!-- Warm magical lantern glow behind the book -->
+  <circle cx="256" cy="245" r="190" fill="url(#glowGrad)"/>
+
+  <!-- Decorative evergreen holly leaves behind top corners of the book -->
+  <g transform="translate(256, 355)">
+    <path d="M-128,12 C-162,-6 -172,-34 -144,-54 C-122,-42 -114,-18 -110,12 Z" fill="#1B4D3E" stroke="#D4A843" stroke-width="2.5"/>
+    <path d="M128,12 C162,-6 172,-34 144,-54 C122,-42 114,-18 110,12 Z" fill="#1B4D3E" stroke="#D4A843" stroke-width="2.5"/>
+    <circle cx="-128" cy="-4" r="7" fill="#9E1B32" stroke="#FDF8F0" stroke-width="1.5"/>
+    <circle cx="128" cy="-4" r="7" fill="#9E1B32" stroke="#FDF8F0" stroke-width="1.5"/>
+  </g>
+
+  <!-- Open Storybook Cover & Spine -->
+  <path d="M98,224 L256,246 L414,224 L424,358 C424,368 416,376 406,376 L268,388 C260,389 252,389 244,388 L106,376 C96,376 88,368 88,358 Z"
+        fill="url(#bookCoverGrad)" stroke="#D4A843" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Left Page -->
+  <path d="M108,214 C156,198 214,204 256,232 L256,368 C212,346 154,344 106,356 Z"
+        fill="url(#pageLeftGrad)" stroke="#4A3228" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Right Page -->
+  <path d="M404,214 C356,198 298,204 256,232 L256,368 C300,346 358,344 406,356 Z"
+        fill="url(#pageRightGrad)" stroke="#4A3228" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Subtle Story Lines on Pages -->
+  <g stroke="#4A3228" stroke-width="3" stroke-linecap="round" opacity="0.35">
+    <line x1="130" y1="244" x2="224" y2="252"/>
+    <line x1="130" y1="268" x2="228" y2="275"/>
+    <line x1="130" y1="292" x2="216" y2="298"/>
+    <line x1="130" y1="316" x2="226" y2="322"/>
+    <line x1="286" y1="252" x2="382" y2="244"/>
+    <line x1="284" y1="275" x2="382" y2="268"/>
+    <line x1="292" y1="298" x2="382" y2="292"/>
+    <line x1="284" y1="322" x2="372" y2="316"/>
+  </g>
+
+  <!-- Central Golden Yarn Ball & Spinning Story Thread -->
+  <g fill="none" stroke-linecap="round">
+    <!-- Swirling magical yarn trail rising out of the book -->
+    <path d="M256,256 C214,224 196,174 236,142 C276,110 330,136 312,178 C298,210 248,206 248,172 C248,144 282,126 306,104"
+          stroke="url(#goldThreadGrad)" stroke-width="9"/>
+    <path d="M256,256 C296,232 328,200 344,166"
+          stroke="#FFE89E" stroke-width="4" stroke-dasharray="6 10"/>
+  </g>
+
+  <!-- Cosy Yarn Ball Emblem above the Spine -->
+  <g transform="translate(256, 224)">
+    <circle cx="0" cy="0" r="32" fill="#9E1B32" stroke="#FFE89E" stroke-width="3.5"/>
+    <path d="M-24,-10 C-6,-22 14,-16 26,0" fill="none" stroke="#FFE89E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-26,6 C-6,-4 12,4 22,18" fill="none" stroke="#D4A843" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-12,-28 C-2,-8 -6,14 -16,26" fill="none" stroke="#FFE89E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M8,-28 C16,-6 12,14 2,28" fill="none" stroke="#D4A843" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Four-Point Holiday Magic Stars -->
+  <g fill="#FFE89E">
+    <path d="M256,82 L263,101 L282,108 L263,115 L256,134 L249,115 L230,108 L249,101 Z"/>
+    <path d="M168,140 L172,150 L182,154 L172,158 L168,168 L164,158 L154,154 L164,150 Z"/>
+    <path d="M352,138 L356,148 L366,152 L356,156 L352,166 L348,156 L338,152 L348,148 Z"/>
+  </g>
+
+  <!-- Bookmark Ribbon -->
+  <path d="M248,368 L248,424 L256,412 L264,424 L264,368 Z" fill="#D4A843" stroke="#4A3228" stroke-width="2"/>
+</svg>
