@@ -1388,6 +1388,9 @@
           if (Utils.$('bp-length-tier')) Utils.$('bp-length-tier').value = p.preferredLength || 'medium';
           this.syncHeader();
           SoundEngine.applyProfileAudio(p);
+          if (!State.storybook.id) {
+            State.storybook.authors = p.displayName;
+          }
           this.render();
           PromptManager.renderPrompts();
           Utils.toast(`Switched profile to ${p.displayName}`);
@@ -4031,6 +4034,9 @@
     }
   };
 
+
+
+    
   /* ==================== MY FAMILY STORYBOOK BUILDER ==================== */
   const StorybookBuilder = {
     refreshDropdownsAndPreview() {
@@ -4064,6 +4070,10 @@
         }
       }
 
+      if (!State.storybook.authors) {
+        State.storybook.authors = ProfileManager.getActiveProfile()?.displayName || 'Family Storyteller';
+      }
+
       this.syncInputsFromState();
       this.renderChaptersList();
       this.renderPreview();
@@ -4078,8 +4088,9 @@
     },
 
     readInputsToState() {
+      const activeUser = ProfileManager.getActiveProfile()?.displayName || 'Family Storyteller';
       State.storybook.title = Utils.$('storybook-title-input')?.value.trim() || 'Our Family Storybook';
-      State.storybook.authors = Utils.$('storybook-authors-input')?.value.trim() || ProfileManager.getActiveProfile()?.displayName || 'Family Storytellers';
+      State.storybook.authors = Utils.$('storybook-authors-input')?.value.trim() || activeUser;
       State.storybook.dedication = Utils.$('storybook-dedication-input')?.value.trim() || '';
       State.storybook.coverSvgId = Utils.$('storybook-cover-svg-select')?.value || 'christmas-tree';
     },
@@ -4151,6 +4162,10 @@
     buildDocumentHTML(forPrint = false) {
       this.readInputsToState();
       const sb = State.storybook;
+      const activeUser = ProfileManager.getActiveProfile()?.displayName || 'Family Storyteller';
+      const bookOwner = sb.authors || activeUser;
+      const bookCopyright = PDFExporter.getUserCopyrightNotice(bookOwner);
+
       const coverSvg = IllustrationEngine.getRenderedMarkup(sb.coverSvgId, 'festive');
       const photoHtml = sb.coverPhotoDataUrl
         ? `<img src="${sb.coverPhotoDataUrl}" alt="Family cover photograph" class="storybook-cover-photo">`
@@ -4163,7 +4178,7 @@
           return {
             num: idx + 1,
             title: ch.chapterTitle || st.title,
-            author: st.authorName || sb.authors,
+            author: st.authorName || bookOwner,
             body: st.body,
             svg: st.isProcedural && st.proceduralSvg
               ? st.proceduralSvg
@@ -4177,6 +4192,7 @@
 
       const chaptersHtml = chaptersData.map((c) => {
         const paras = c.body.split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${Utils.escapeHTML(p)}</p>`).join('');
+        const chapterCopyright = PDFExporter.getUserCopyrightNotice(c.author || bookOwner);
         return `
           <article class="${pageClass}">
             <p class="eyebrow">Chapter ${c.num}</p>
@@ -4184,19 +4200,19 @@
             <p class="muted">Written by ${Utils.escapeHTML(c.author)}</p>
             <div class="print-illustration">${c.svg}</div>
             <div class="print-story-prose">${paras}</div>
-            <p class="print-copyright">${MANDATORY_COPYRIGHT}</p>
+            <p class="print-copyright">${Utils.escapeHTML(chapterCopyright)}</p>
           </article>
         `;
       }).join('');
 
       return `
         <section class="${pageClass} print-cover">
-          <p class="eyebrow">${Utils.escapeHTML(APP_FULL_NAME)}</p>
+          <p class="eyebrow">Cozy Spin-a-Yarn · Family Storybook</p>
           <h1>${Utils.escapeHTML(sb.title)}</h1>
-          <p><strong>Created by:</strong> ${Utils.escapeHTML(sb.authors)}</p>
+          <p><strong>Created by:</strong> ${Utils.escapeHTML(bookOwner)}</p>
           ${photoHtml}
           <div class="print-illustration">${coverSvg}</div>
-          <p class="print-copyright">${MANDATORY_COPYRIGHT}</p>
+          <p class="print-copyright">${Utils.escapeHTML(bookCopyright)}</p>
         </section>
         <section class="${pageClass}">
           <h2>Dedication</h2>
@@ -4204,7 +4220,7 @@
           <hr>
           <h2>Table of Contents</h2>
           <ol class="print-toc-list">${tocItems || '<li>No chapters selected yet.</li>'}</ol>
-          <p class="print-copyright">${MANDATORY_COPYRIGHT}</p>
+          <p class="print-copyright">${Utils.escapeHTML(bookCopyright)}</p>
         </section>
         ${chaptersHtml}
       `;
@@ -4231,7 +4247,7 @@
         State.storybook = {
           id: null,
           title: 'Our Cozy Winter Family Treasury',
-          authors: ProfileManager.getActiveProfile()?.displayName || '',
+          authors: ProfileManager.getActiveProfile()?.displayName || 'Family Storyteller',
           dedication: 'For everyone gathered around the table sharing warmth, imagination, and laughter.',
           coverSvgId: 'christmas-tree',
           coverPhotoDataUrl: '',
@@ -4299,6 +4315,13 @@
 
   /* ==================== PDF EXPORT ENGINE ==================== */
   const PDFExporter = {
+    getUserCopyrightNotice(authorName) {
+      const activeUser = ProfileManager.getActiveProfile()?.displayName || 'Family Storyteller';
+      const owner = String(authorName || '').trim() || activeUser;
+      const year = new Date().getFullYear();
+      return `©️ Copyright ${year} ${owner}. All rights reserved.`;
+    },
+
     exportSingleStory({ title, body, author, date, genres, svgMarkup }) {
       if (!String(body || '').trim()) {
         Utils.toast('There is no story text to export yet!');
@@ -4307,15 +4330,17 @@
       const paras = String(body).split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${Utils.escapeHTML(p)}</p>`).join('');
       const cleanSvg = Utils.sanitizeSVG(svgMarkup || '');
       const genreText = Array.isArray(genres) && genres.length ? genres.join(', ') : 'Family Story';
+      const authorLabel = String(author || '').trim() || ProfileManager.getActiveProfile()?.displayName || 'Family Storyteller';
+      const userCopyright = this.getUserCopyrightNotice(authorLabel);
 
       const html = `
         <article class="print-page">
-          <p class="eyebrow">${Utils.escapeHTML(APP_FULL_NAME)}</p>
+          <p class="eyebrow">Cozy Spin-a-Yarn · Personal Story Edition</p>
           <h1>${Utils.escapeHTML(title)}</h1>
-          <p><strong>Author:</strong> ${Utils.escapeHTML(author)} · <strong>Date:</strong> ${Utils.escapeHTML(date)} · <strong>Genre:</strong> ${Utils.escapeHTML(genreText)}</p>
+          <p><strong>Author:</strong> ${Utils.escapeHTML(authorLabel)} · <strong>Date:</strong> ${Utils.escapeHTML(date)} · <strong>Genre:</strong> ${Utils.escapeHTML(genreText)}</p>
           ${cleanSvg ? `<div class="print-illustration">${cleanSvg}</div>` : ''}
           <div class="print-story-prose">${paras}</div>
-          <p class="print-copyright">${MANDATORY_COPYRIGHT}</p>
+          <p class="print-copyright">${Utils.escapeHTML(userCopyright)}</p>
         </article>
       `;
       this.exportHTML(html);
@@ -4331,6 +4356,8 @@
     }
   };
 
+  
+  
   /* ==================== OPTIONAL AI & GOOGLE API ADAPTER ==================== */
   const AIAdapter = {
     async tryExternalGenerate() {
